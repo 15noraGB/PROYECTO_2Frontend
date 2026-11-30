@@ -1,12 +1,21 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { AuthService } from './services/auth';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('cinetrack-frontend');
+export class App implements OnInit {
+  auth = inject(AuthService);
+
+  ngOnInit() {
+    this.auth.checkSession().subscribe();
+  }
+
+  logout() {
+    this.auth.logout().subscribe();
+  }
 }
