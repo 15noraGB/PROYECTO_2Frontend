@@ -1,1 +1,106 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg-cinema: #111110;
+  --surface: #181816;
+  --surface-hover: #1f1f1c;
+  --border: #2b2a27;
+  --border-strong: #42403b;
+  --curtain-red: #c93b2b;
+  --curtain-red-hover: #b03022;
+  --projector-amber: #d99b26;
+  --ink-primary: #f2efe9;
+  --ink-secondary: #a6a198;
+  --ink-muted: #736f67;
+  --success: #3a8f6e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-cinema);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+input, select, textarea {
+  font-family: 'DM Sans', sans-serif;
+  background: #111110;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  padding: 11px 14px;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--ink-primary);
+}
+
+button {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--curtain-red);
+  color: #ffffff;
+  border: 1px solid var(--curtain-red);
+  padding: 10px 18px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+  background: var(--curtain-red-hover);
+  border-color: var(--curtain-red-hover);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+}
+
+button.secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--ink-secondary);
+}
+
+button.danger {
+  background: transparent;
+  color: #e05a4b;
+  border: 1px solid rgba(224, 90, 75, 0.45);
+}
+
+button.danger:hover {
+  background: rgba(224, 90, 75, 0.12);
+  border-color: #e05a4b;
+}

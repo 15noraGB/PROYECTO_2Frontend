@@ -1,60 +1,73 @@
 .back-link {
   display: inline-block;
-  color: #94a3b8;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-secondary);
   text-decoration: none;
-  margin-bottom: 18px;
-  font-weight: 500;
+  margin-bottom: 20px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .back-link:hover {
-  color: #fff;
+  color: var(--ink-primary);
 }
 
 .movie-hero {
-  margin-bottom: 28px;
+  margin-bottom: 36px;
+  padding: 32px;
+  border-top: 3px solid var(--curtain-red);
 }
 
 .hero-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .badges {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .genre-tag {
-  background: rgba(99, 102, 241, 0.2);
-  color: #a5b4fc;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  color: var(--curtain-red);
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .year-tag {
-  color: #94a3b8;
-  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
 }
 
 h1 {
-  font-size: 1.9rem;
-  margin-bottom: 6px;
+  font-family: 'Fraunces', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 8px;
 }
 
 .director {
-  color: #cbd5e1;
-  margin-bottom: 14px;
+  color: var(--ink-secondary);
+  font-size: 1.02rem;
+  font-style: italic;
+  margin-bottom: 18px;
 }
 
 .synopsis {
-  color: #94a3b8;
-  line-height: 1.6;
-  margin-bottom: 20px;
+  color: var(--ink-primary);
+  opacity: 0.88;
+  line-height: 1.7;
+  font-size: 1rem;
+  margin-bottom: 26px;
+  max-width: 74ch;
 }
 
 .watchlist-actions {
@@ -62,38 +75,44 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
 
 .feedback-msg {
-  color: #86efac;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+  color: #81c995;
+  font-size: 0.84rem;
 }
 
 .reviews-section h2 {
-  margin-bottom: 16px;
+  font-family: 'Fraunces', serif;
+  font-size: 1.55rem;
+  margin-bottom: 18px;
 }
 
 .review-form-card {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .review-form-card h3 {
-  margin-bottom: 12px;
+  font-family: 'Fraunces', serif;
+  margin-bottom: 14px;
+  font-size: 1.15rem;
 }
 
 .review-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .rating-row {
   display: flex;
   align-items: center;
   gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
 }
 
 .reviews-list {
@@ -102,45 +121,53 @@ h1 {
   gap: 14px;
 }
 
+.review-item {
+  padding: 20px;
+}
+
 .review-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
 }
 
 .stars {
-  color: #fbbf24;
-  font-size: 0.9rem;
+  color: var(--projector-amber);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86rem;
 }
 
 .review-comment {
-  color: #e2e8f0;
-  line-height: 1.5;
+  color: var(--ink-primary);
+  line-height: 1.6;
 }
 
 .small-btn {
   padding: 6px 10px;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
 }
 
 .error-msg {
-  color: #fca5a5;
+  color: #e05a4b;
   margin-bottom: 10px;
   font-size: 0.9rem;
 }
 
 .login-prompt {
-  color: #94a3b8;
-  margin-bottom: 18px;
+  color: var(--ink-secondary);
+  margin-bottom: 20px;
 }
 
 .login-prompt a {
-  color: #818cf8;
+  color: var(--ink-primary);
+  font-weight: 700;
 }
 
 .status-text {
   text-align: center;
-  color: #94a3b8;
-  padding: 30px;
+  color: var(--ink-secondary);
+  padding: 36px;
 }

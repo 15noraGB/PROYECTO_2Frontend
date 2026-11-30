@@ -8,72 +8,86 @@
 .auth-box {
   width: 100%;
   max-width: 420px;
+  padding: 32px;
+  border-top: 3px solid var(--curtain-red);
 }
 
 h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 
 .subtitle {
-  color: #94a3b8;
-  font-size: 0.9rem;
-  margin-bottom: 20px;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 24px;
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 0.9rem;
-  color: #cbd5e1;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
 }
 
 .submit-btn {
   margin-top: 8px;
   padding: 12px;
-  font-size: 1rem;
 }
 
 .alert {
-  padding: 10px 12px;
-  border-radius: 8px;
-  margin-bottom: 14px;
-  font-size: 0.9rem;
+  padding: 11px 14px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
 }
 
 .alert.error {
-  background: rgba(220, 38, 38, 0.2);
-  border: 1px solid rgba(220, 38, 38, 0.5);
-  color: #fca5a5;
+  background: rgba(201, 59, 43, 0.14);
+  border: 1px solid rgba(201, 59, 43, 0.5);
+  color: #f28b82;
 }
 
 .alert.success {
-  background: rgba(34, 197, 94, 0.2);
-  border: 1px solid rgba(34, 197, 94, 0.5);
-  color: #86efac;
+  background: rgba(58, 143, 110, 0.16);
+  border: 1px solid rgba(58, 143, 110, 0.5);
+  color: #81c995;
 }
 
 .switch-mode {
-  margin-top: 18px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
   text-align: center;
-  font-size: 0.9rem;
-  color: #94a3b8;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
 }
 
 .link-btn {
   background: none;
-  color: #818cf8;
+  border: none;
+  color: var(--ink-primary);
+  text-transform: none;
+  letter-spacing: 0;
   padding: 0 6px;
+  font-weight: 700;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .link-btn:hover {
   background: none;
-  color: #a5b4fc;
+  color: var(--curtain-red);
 }

@@ -1,42 +1,60 @@
 .navbar {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #141413;
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 50;
 }
+
 .nav-content {
-  max-width: 1000px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 16px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 .brand {
-  font-size: 1.3rem;
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
   font-weight: 700;
-  color: #fff;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
 }
+
 .nav-links a {
-  color: #cbd5e1;
+  color: var(--ink-secondary);
   text-decoration: none;
   font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
+
 .nav-links a:hover {
-  color: #fff;
+  color: var(--ink-primary);
+  border-bottom-color: var(--curtain-red);
 }
+
 .user-badge {
-  background: rgba(99, 102, 241, 0.2);
-  border: 1px solid rgba(99, 102, 241, 0.4);
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  background: #1f1f1c;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  padding: 5px 12px;
+  border-radius: 2px;
+  font-size: 0.8rem;
 }
