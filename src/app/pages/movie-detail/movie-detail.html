@@ -32,12 +32,12 @@
         <button
           [class.secondary]="watchlistStatus() !== 'pending'"
           (click)="updateWatchlist('pending')">
-          📌 {{ watchlistStatus() === 'pending' ? 'En pendientes' : 'Quiero verla' }}
+           {{ watchlistStatus() === 'pending' ? 'En pendientes' : 'Quiero verla' }}
         </button>
         <button
           [class.secondary]="watchlistStatus() !== 'watched'"
           (click)="updateWatchlist('watched')">
-          ✅ {{ watchlistStatus() === 'watched' ? 'Ya la vi' : 'Marcar como vista' }}
+           {{ watchlistStatus() === 'watched' ? 'Ya la vi' : 'Marcar como vista' }}
         </button>
         @if (watchlistMsg()) {
           <span class="feedback-msg">{{ watchlistMsg() }}</span>

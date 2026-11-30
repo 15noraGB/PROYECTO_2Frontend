@@ -1,11 +1,11 @@
 <header class="navbar">
   <div class="nav-content">
-    <a routerLink="/" class="brand">🎬 CineTrack</a>
+    <a routerLink="/" class="brand">CineTrack</a>
     <nav class="nav-links">
       <a routerLink="/">Catálogo</a>
       @if (auth.currentUser(); as user) {
         <a routerLink="/watchlist">Mi Watchlist</a>
-        <span class="user-badge">👤 {{ user.username }}</span>
+        <span class="user-badge">{{ user.username }}</span>
         <button class="secondary" (click)="logout()">Salir</button>
       } @else {
         <a routerLink="/login">Entrar / Registro</a>

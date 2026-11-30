@@ -13,7 +13,7 @@
 } @else {
   <div class="watchlist-columns">
     <section class="list-column">
-      <h2>📌 Pendientes ({{ pendingItems().length }})</h2>
+      <h2>Pendientes ({{ pendingItems().length }})</h2>
       @if (pendingItems().length === 0) {
         <div class="glass-card empty-col">No tienes películas pendientes.</div>
       } @else {
@@ -37,7 +37,7 @@
     </section>
 
     <section class="list-column">
-      <h2>✅ Vistas ({{ watchedItems().length }})</h2>
+      <h2>Vistas ({{ watchedItems().length }})</h2>
       @if (watchedItems().length === 0) {
         <div class="glass-card empty-col">Aún no has marcado ninguna como vista.</div>
       } @else {

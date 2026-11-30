@@ -77,7 +77,7 @@ export class MovieDetail implements OnInit {
       next: () => {
         this.watchlistStatus.set(status);
         this.watchlistMsg.set(
-          status === 'watched' ? 'Marcada como vista ✅' : 'Guardada en pendientes 📌'
+          status === 'watched' ? 'Marcada como vista' : 'Guardada en pendientes'
         );
         setTimeout(() => this.watchlistMsg.set(''), 3000);
       }

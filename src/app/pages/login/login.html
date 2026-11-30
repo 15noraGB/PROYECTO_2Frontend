@@ -9,7 +9,7 @@
       <div class="alert error">❌ {{ errorMsg() }}</div>
     }
     @if (successMsg()) {
-      <div class="alert success">✅ {{ successMsg() }}</div>
+      <div class="alert success"> {{ successMsg() }}</div>
     }
 
     <form (ngSubmit)="onSubmit()" class="auth-form">

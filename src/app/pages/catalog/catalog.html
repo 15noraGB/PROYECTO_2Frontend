@@ -15,7 +15,7 @@
   <div class="glass-card add-movie-card">
     <h3>Nueva película</h3>
     @if (formError()) {
-      <p class="error-msg">❌ {{ formError() }}</p>
+      <p class="error-msg"> {{ formError() }}</p>
     }
     <form (ngSubmit)="createMovie()" class="movie-form">
       <div class="form-row">

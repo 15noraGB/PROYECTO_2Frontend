@@ -24,7 +24,9 @@
 html, body {
   min-height: 100vh;
   font-family: 'DM Sans', sans-serif;
-  background-color: var(--bg-cinema);
+  background:
+    linear-gradient(rgba(17, 17, 16, 0.72), rgba(17, 17, 16, 0.88)),
+    url('/images/cine.jpg') center / cover fixed no-repeat;
   color: var(--ink-primary);
   -webkit-font-smoothing: antialiased;
 }
