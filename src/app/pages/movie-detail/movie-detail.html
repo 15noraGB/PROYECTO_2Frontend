@@ -1,1 +1,108 @@
-<p>movie-detail works!</p>
+<a routerLink="/" class="back-link">← Volver al catálogo</a>
+
+@if (loading()) {
+  <p class="status-text">Cargando ficha de la película...</p>
+} @else if (!movie()) {
+  <div class="glass-card status-text">
+    <p>No se ha encontrado la película solicitada.</p>
+  </div>
+} @else {
+  @let m = movie()!;
+
+  <article class="glass-card movie-hero">
+    <div class="hero-top">
+      <div class="badges">
+        <span class="genre-tag">{{ m.genre }}</span>
+        <span class="year-tag">{{ m.year }}</span>
+      </div>
+      @if (auth.currentUser()) {
+        <button class="danger small-btn" (click)="deleteMovie()">Eliminar película</button>
+      }
+    </div>
+
+    <h1>{{ m.title }}</h1>
+    <p class="director">Dirigida por <strong>{{ m.director }}</strong></p>
+
+    @if (m.synopsis) {
+      <p class="synopsis">{{ m.synopsis }}</p>
+    }
+
+    @if (auth.currentUser()) {
+      <div class="watchlist-actions">
+        <button
+          [class.secondary]="watchlistStatus() !== 'pending'"
+          (click)="updateWatchlist('pending')">
+          📌 {{ watchlistStatus() === 'pending' ? 'En pendientes' : 'Quiero verla' }}
+        </button>
+        <button
+          [class.secondary]="watchlistStatus() !== 'watched'"
+          (click)="updateWatchlist('watched')">
+          ✅ {{ watchlistStatus() === 'watched' ? 'Ya la vi' : 'Marcar como vista' }}
+        </button>
+        @if (watchlistMsg()) {
+          <span class="feedback-msg">{{ watchlistMsg() }}</span>
+        }
+      </div>
+    }
+  </article>
+
+  <section class="reviews-section">
+    <h2>Reseñas ({{ reviews().length }})</h2>
+
+    @if (auth.currentUser()) {
+      <div class="glass-card review-form-card">
+        <h3>Escribe tu reseña</h3>
+        @if (reviewError()) {
+          <p class="error-msg">❌ {{ reviewError() }}</p>
+        }
+        <form (ngSubmit)="submitReview()" class="review-form">
+          <div class="rating-row">
+            <label for="rating">Puntuación:</label>
+            <select id="rating" [(ngModel)]="rating" name="rating">
+              <option [ngValue]="5">⭐⭐⭐⭐⭐ (5/5)</option>
+              <option [ngValue]="4">⭐⭐⭐⭐ (4/5)</option>
+              <option [ngValue]="3">⭐⭐⭐ (3/5)</option>
+              <option [ngValue]="2">⭐⭐ (2/5)</option>
+              <option [ngValue]="1">⭐ (1/5)</option>
+            </select>
+          </div>
+          <textarea
+            [(ngModel)]="comment"
+            name="comment"
+            rows="3"
+            placeholder="¿Qué te ha parecido la película?"
+            required
+          ></textarea>
+          <button type="submit">Publicar reseña</button>
+        </form>
+      </div>
+    } @else {
+      <p class="login-prompt">
+        <a routerLink="/login">Inicia sesión</a> para guardar esta película en tu Watchlist o dejar una reseña.
+      </p>
+    }
+
+    @if (reviews().length === 0) {
+      <div class="glass-card status-text">
+        <p>Aún no hay reseñas para esta película. ¡Sé el primero en opinar!</p>
+      </div>
+    } @else {
+      <div class="reviews-list">
+        @for (rev of reviews(); track rev._id) {
+          <div class="glass-card review-item">
+            <div class="review-header">
+              <div>
+                <strong>👤 {{ rev.user.username }}</strong>
+                <span class="stars"> • {{ '⭐'.repeat(rev.rating) }} ({{ rev.rating }}/5)</span>
+              </div>
+              @if (auth.currentUser()?.userId === rev.user._id) {
+                <button class="danger small-btn" (click)="deleteReview(rev._id)">Borrar</button>
+              }
+            </div>
+            <p class="review-comment">{{ rev.comment }}</p>
+          </div>
+        }
+      </div>
+    }
+  </section>
+}

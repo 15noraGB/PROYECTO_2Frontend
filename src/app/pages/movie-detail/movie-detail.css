@@ -1,0 +1,146 @@
+.back-link {
+  display: inline-block;
+  color: #94a3b8;
+  text-decoration: none;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: #fff;
+}
+
+.movie-hero {
+  margin-bottom: 28px;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.genre-tag {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.year-tag {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+  margin-bottom: 6px;
+}
+
+.director {
+  color: #cbd5e1;
+  margin-bottom: 14px;
+}
+
+.synopsis {
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.watchlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feedback-msg {
+  color: #86efac;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.reviews-section h2 {
+  margin-bottom: 16px;
+}
+
+.review-form-card {
+  margin-bottom: 20px;
+}
+
+.review-form-card h3 {
+  margin-bottom: 12px;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.stars {
+  color: #fbbf24;
+  font-size: 0.9rem;
+}
+
+.review-comment {
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.small-btn {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.error-msg {
+  color: #fca5a5;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.login-prompt {
+  color: #94a3b8;
+  margin-bottom: 18px;
+}
+
+.login-prompt a {
+  color: #818cf8;
+}
+
+.status-text {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px;
+}
