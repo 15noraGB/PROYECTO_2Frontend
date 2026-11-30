@@ -1,0 +1,107 @@
+.watchlist-header {
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.watchlist-header h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--ink-secondary);
+  margin-top: 6px;
+}
+
+.watchlist-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+@media (max-width: 768px) {
+  .watchlist-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list-column h2 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+  margin-bottom: 16px;
+}
+
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.watch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-left: 3px solid var(--projector-amber);
+}
+
+.watch-card.watched {
+  border-left-color: var(--success);
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.movie-title {
+  font-family: 'Fraunces', serif;
+  color: var(--ink-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.movie-title:hover {
+  color: var(--curtain-red);
+}
+
+.meta {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.card-actions button {
+  padding: 7px 12px;
+  font-size: 0.78rem;
+}
+
+.empty-col,
+.status-text {
+  text-align: center;
+  color: var(--ink-secondary);
+  padding: 36px 20px;
+}
+
+.explore-btn {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--curtain-red);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}

@@ -1,1 +1,63 @@
-<p>watchlist works!</p>
+<section class="watchlist-header">
+  <h1>Mi Watchlist</h1>
+  <p class="subtitle">Organiza tus películas pendientes y lleva el registro de las que ya has visto</p>
+</section>
+
+@if (loading()) {
+  <p class="status-text">Cargando tu lista...</p>
+} @else if (items().length === 0) {
+  <div class="glass-card status-text">
+    <p>Tu Watchlist está vacía todavía.</p>
+    <a routerLink="/" class="explore-btn">Explorar el catálogo →</a>
+  </div>
+} @else {
+  <div class="watchlist-columns">
+    <section class="list-column">
+      <h2>📌 Pendientes ({{ pendingItems().length }})</h2>
+      @if (pendingItems().length === 0) {
+        <div class="glass-card empty-col">No tienes películas pendientes.</div>
+      } @else {
+        <div class="cards-stack">
+          @for (item of pendingItems(); track item._id) {
+            <article class="glass-card watch-card">
+              <div class="card-info">
+                <a [routerLink]="['/movie', item.movie._id]" class="movie-title">
+                  {{ item.movie.title }}
+                </a>
+                <span class="meta">{{ item.movie.genre }} • {{ item.movie.year }} • Dir. {{ item.movie.director }}</span>
+              </div>
+              <div class="card-actions">
+                <button (click)="toggleStatus(item)">✅ Marcar vista</button>
+                <button class="danger" (click)="removeItem(item.movie._id)">Quitar</button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="list-column">
+      <h2>✅ Vistas ({{ watchedItems().length }})</h2>
+      @if (watchedItems().length === 0) {
+        <div class="glass-card empty-col">Aún no has marcado ninguna como vista.</div>
+      } @else {
+        <div class="cards-stack">
+          @for (item of watchedItems(); track item._id) {
+            <article class="glass-card watch-card watched">
+              <div class="card-info">
+                <a [routerLink]="['/movie', item.movie._id]" class="movie-title">
+                  {{ item.movie.title }}
+                </a>
+                <span class="meta">{{ item.movie.genre }} • {{ item.movie.year }} • Dir. {{ item.movie.director }}</span>
+              </div>
+              <div class="card-actions">
+                <button class="secondary" (click)="toggleStatus(item)">📌 Volver a pendientes</button>
+                <button class="danger" (click)="removeItem(item.movie._id)">Quitar</button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </div>
+}
