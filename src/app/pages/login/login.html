@@ -1,1 +1,45 @@
-<p>login works!</p>
+<div class="auth-wrapper">
+  <div class="glass-card auth-box">
+    <h2>{{ isRegisterMode() ? 'Crear cuenta en CineTrack' : 'Iniciar sesión' }}</h2>
+    <p class="subtitle">
+      {{ isRegisterMode() ? 'Regístrate para guardar películas y escribir reseñas' : 'Accede con tu usuario para gestionar tu Watchlist' }}
+    </p>
+
+    @if (errorMsg()) {
+      <div class="alert error">❌ {{ errorMsg() }}</div>
+    }
+    @if (successMsg()) {
+      <div class="alert success">✅ {{ successMsg() }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()" class="auth-form">
+      <label>
+        Usuario
+        <input type="text" [(ngModel)]="username" name="username" placeholder="Tu nombre de usuario" required />
+      </label>
+
+      @if (isRegisterMode()) {
+        <label>
+          Correo electrónico
+          <input type="email" [(ngModel)]="email" name="email" placeholder="tu@correo.com" required />
+        </label>
+      }
+
+      <label>
+        Contraseña
+        <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required />
+      </label>
+
+      <button type="submit" class="submit-btn">
+        {{ isRegisterMode() ? 'Registrarme' : 'Entrar' }}
+      </button>
+    </form>
+
+    <div class="switch-mode">
+      <span>{{ isRegisterMode() ? '¿Ya tienes cuenta?' : '¿Aún no tienes cuenta?' }}</span>
+      <button type="button" class="link-btn" (click)="toggleMode()">
+        {{ isRegisterMode() ? 'Inicia sesión' : 'Regístrate aquí' }}
+      </button>
+    </div>
+  </div>
+</div>
