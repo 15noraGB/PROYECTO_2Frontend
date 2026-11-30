@@ -1,1 +1,82 @@
-<p>catalog works!</p>
+<section class="catalog-header">
+  <div>
+    <h1>Catálogo de Películas</h1>
+    <p class="subtitle">Explora títulos, consulta reseñas y guarda tus pendientes</p>
+  </div>
+
+  @if (auth.currentUser()) {
+    <button (click)="showAddForm.set(!showAddForm())">
+      {{ showAddForm() ? '✕ Cerrar formulario' : '+ Añadir película' }}
+    </button>
+  }
+</section>
+
+@if (showAddForm() && auth.currentUser()) {
+  <div class="glass-card add-movie-card">
+    <h3>Nueva película</h3>
+    @if (formError()) {
+      <p class="error-msg">❌ {{ formError() }}</p>
+    }
+    <form (ngSubmit)="createMovie()" class="movie-form">
+      <div class="form-row">
+        <input type="text" [(ngModel)]="newMovie.title" name="title" placeholder="Título *" required />
+        <input type="number" [(ngModel)]="newMovie.year" name="year" placeholder="Año *" required />
+      </div>
+      <div class="form-row">
+        <input type="text" [(ngModel)]="newMovie.genre" name="genre" placeholder="Género (ej. Sci-Fi, Drama) *" required />
+        <input type="text" [(ngModel)]="newMovie.director" name="director" placeholder="Director *" required />
+      </div>
+      <textarea [(ngModel)]="newMovie.synopsis" name="synopsis" rows="2" placeholder="Sinopsis breve (opcional)"></textarea>
+      <button type="submit">Guardar en el catálogo</button>
+    </form>
+  </div>
+}
+
+<div class="glass-card filters-bar">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    (keyup.enter)="loadMovies()"
+    placeholder="Buscar por título..."
+  />
+  <select [(ngModel)]="selectedGenre" (change)="loadMovies()">
+    <option value="">Todos los géneros</option>
+    <option value="Acción">Acción</option>
+    <option value="Ciencia Ficción">Ciencia Ficción</option>
+    <option value="Sci-Fi">Sci-Fi</option>
+    <option value="Drama">Drama</option>
+    <option value="Thriller">Thriller</option>
+    <option value="Comedia">Comedia</option>
+    <option value="Animación">Animación</option>
+    <option value="Terror">Terror</option>
+  </select>
+  <button (click)="loadMovies()">Buscar</button>
+  @if (searchTerm || selectedGenre) {
+    <button type="button" class="secondary" (click)="clearFilters()">Limpiar</button>
+  }
+</div>
+
+@if (loading()) {
+  <p class="empty-state">Cargando catálogo...</p>
+} @else if (movies().length === 0) {
+  <div class="glass-card empty-state">
+    <p>No se encontraron películas con esos filtros.</p>
+  </div>
+} @else {
+  <div class="movies-grid">
+    @for (movie of movies(); track movie._id) {
+      <article class="glass-card movie-card">
+        <div class="card-top">
+          <span class="genre-tag">{{ movie.genre }}</span>
+          <span class="year-tag">{{ movie.year }}</span>
+        </div>
+        <h3>{{ movie.title }}</h3>
+        <p class="director">Dir. {{ movie.director }}</p>
+        @if (movie.synopsis) {
+          <p class="synopsis">{{ movie.synopsis }}</p>
+        }
+        <a [routerLink]="['/movie', movie._id]" class="detail-btn">Ver ficha y reseñas →</a>
+      </article>
+    }
+  </div>
+}
